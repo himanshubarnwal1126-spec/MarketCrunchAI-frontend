@@ -1,0 +1,481 @@
+.company-detail-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #f8f9fa 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-content {
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.back-btn {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  transition: all 0.3s;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  background: #764ba2;
+  transform: translateX(-5px);
+}
+
+.error {
+  color: #d32f2f;
+  background: #ffebee;
+  border-radius: 8px;
+  padding: 2rem;
+  margin: 2rem 0;
+  font-size: 1.1rem;
+}
+
+.error-hint {
+  color: #d32f2f;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.1rem;
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Stock Detail */
+.stock-detail {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Company Header */
+.company-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 3rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.company-title {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.company-title h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+.symbol-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.company-meta-info {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sector-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  backdrop-filter: blur(10px);
+}
+
+.market-cap-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  backdrop-filter: blur(10px);
+}
+
+/* Price Summary */
+.price-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafbfc;
+}
+
+.price-box {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.price-box .label {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.price-box .price {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #333;
+  margin: 0;
+}
+
+.price-change {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #4caf50;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.price-change.negative {
+  border-left-color: #f44336;
+}
+
+.price-change .label {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.price-change .change {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #4caf50;
+  margin: 0;
+}
+
+.price-change.negative .change {
+  color: #f44336;
+}
+
+.price-change .percent {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* Charts Section */
+.charts-section {
+  padding: 2rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.charts-section h3 {
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.chart-container {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+/* Technical Analysis */
+.technical-section {
+  padding: 2rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.technical-section h2 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.tech-card {
+  background: linear-gradient(135deg, #f5f7fa 0%, #f8f9fa 100%);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #e8eef7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.tech-card h4 {
+  color: #667eea;
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tech-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #e8eef7;
+}
+
+.tech-item:last-child {
+  border-bottom: none;
+}
+
+.tech-item .label {
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.tech-item .value {
+  color: #333;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.tech-item .value.overbought {
+  color: #f44336;
+}
+
+.tech-item .value.oversold {
+  color: #4caf50;
+}
+
+.rsi-status {
+  display: block;
+  font-size: 0.8rem;
+  color: #999;
+  font-weight: normal;
+}
+
+/* Fundamental Section */
+.fundamental-section {
+  padding: 2rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.fundamental-section h2 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 2rem;
+  font-weight: bold;
+}
+
+.fundamental-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.fundamental-card {
+  background: linear-gradient(135deg, #fff9f5 0%, #fff5f0 100%);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #ffe8e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.fundamental-card h4 {
+  color: #764ba2;
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.fundamental-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #ffe8e0;
+}
+
+.fundamental-item:last-child {
+  border-bottom: none;
+}
+
+.fundamental-item .label {
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.fundamental-item .value {
+  color: #333;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.fundamental-item .value.undervalued {
+  color: #4caf50;
+}
+
+.fundamental-item .value.overvalued {
+  color: #f44336;
+}
+
+/* Data Table Section */
+.data-table-section {
+  padding: 2rem;
+}
+
+.data-table-section h2 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e8eef7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.data-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+}
+
+.data-table th {
+  padding: 1rem;
+  text-align: left;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.data-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.data-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.data-table td.positive {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.data-table td.negative {
+  color: #f44336;
+  font-weight: bold;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .company-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .company-title h1 {
+    font-size: 2rem;
+  }
+
+  .price-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-content {
+    padding: 1rem;
+  }
+
+  .company-header {
+    padding: 2rem 1rem;
+  }
+
+  .company-title h1 {
+    font-size: 1.5rem;
+  }
+
+  .price-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fundamental-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-section,
+  .technical-section,
+  .fundamental-section,
+  .data-table-section {
+    padding: 1.5rem;
+  }
+
+  .data-table {
+    font-size: 0.85rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.7rem;
+  }
+}
